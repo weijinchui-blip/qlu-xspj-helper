@@ -1,0 +1,10 @@
+{
+  "url": "https://jw.qlu.edu.cn/jwglxt/xspjgl/xspj_cxXspjIndex.html?doType=details&gnmkdm=N401605&layout=default",
+  "excellentRatio": 0.5,
+  "actionType": "submit",
+  "comment": "",
+  "profile": "browser_profile",
+  "channel": "chrome",
+  "autoStart": true,
+  "loginWaitSeconds": 600
+}

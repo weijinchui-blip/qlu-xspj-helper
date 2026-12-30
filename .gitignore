@@ -1,0 +1,7 @@
+browser_profile/
+dist/
+*.spec
+build/qlu-xspj-helper/
+__pycache__/
+*.pyc
+*.log
