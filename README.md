@@ -24,7 +24,7 @@ qlu-xspj-helper/
 
 ### 方式一：桌面 exe
 
-1. 双击 `dist/qlu-xspj-helper.exe`（首次运行会在同目录创建 `browser_profile/` 保存登录态）。
+1. 从 GitHub Releases 下载 `qlu-xspj-helper.exe` 与 `config.json` 放在同一目录（或使用本地 `dist/`），双击 exe（首次运行会在同目录创建 `browser_profile/` 保存登录态）。
 2. 在弹出的 Chrome 窗口完成统一身份认证；后续运行复用登录态，无需重复登录。
 3. 进入评教页后自动注入并点击「开始」，进度见页面右上角面板和 exe 终端日志。
 4. 关闭浏览器窗口即退出。
