@@ -42,7 +42,8 @@ def request(url, token, *, body=None, method=None, content_type=None):
     if content_type:
         req.add_header("Content-Type", content_type)
     with urllib.request.urlopen(req, timeout=180) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw) if raw.strip() else {}
 
 
 def main():
