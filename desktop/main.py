@@ -1,6 +1,6 @@
 """齐鲁工业大学评教助手 · 桌面端启动器
 
-用本机 Chrome/Edge 以持久化 profile 启动，等待用户完成统一身份认证后，
+用本机 Edge/Chrome 以持久化 profile 启动，等待用户完成统一身份认证后，
 自动注入 core.js 并开始逐门填写与提交。
 """
 
@@ -22,8 +22,8 @@ DEFAULT_CONFIG = {
     "excellentRatio": 0.5,
     "actionType": "submit",
     "comment": "",
-    "profile": "browser_profile",
-    "channel": "chrome",
+    "profile": "edge_profile",
+    "channel": "msedge",
     "autoStart": True,
     "loginWaitSeconds": 600,
 }
@@ -78,7 +78,7 @@ def launch_browser(pw, profile_dir, channel):
         no_proxy = os.environ.get("NO_PROXY") or os.environ.get("no_proxy") or ""
         if no_proxy:
             kwargs["proxy"]["bypass"] = no_proxy
-    for ch in dict.fromkeys([channel, "chrome", "msedge", None]):
+    for ch in dict.fromkeys([channel, "msedge", "chrome", None]):
         try:
             if ch:
                 return pw.chromium.launch_persistent_context(

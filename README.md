@@ -2,7 +2,7 @@
 
 齐鲁工业大学教务系统学生评教助手。按优秀/良好各半自动填写各评分类型，单门保存并提交，自动翻页处理全部待评课程。
 
-核心逻辑 `core.js` 同时供两种载体使用：**桌面 exe**（Playwright 驱动本机 Chrome/Edge，登录一次后全自动）与**浏览器用户脚本**（Tampermonkey / ScriptCat / F12 控制台）。
+核心逻辑 `core.js` 同时供两种载体使用：**桌面 exe**（Playwright 驱动本机 Edge，登录一次后全自动）与**浏览器用户脚本**（Tampermonkey / ScriptCat / F12 控制台）。
 
 ## 目录结构
 
@@ -24,15 +24,15 @@ qlu-xspj-helper/
 
 ### 方式一：桌面 exe
 
-1. 从 GitHub Releases 下载 `qlu-xspj-helper.exe` 与 `config.json` 放在同一目录（或使用本地 `dist/`），双击 exe（首次运行会在同目录创建 `browser_profile/` 保存登录态）。
-2. 在弹出的 Chrome 窗口完成统一身份认证；后续运行复用登录态，无需重复登录。
+1. 从 GitHub Releases 下载 `qlu-xspj-helper.exe` 与 `config.json` 放在同一目录（或使用本地 `dist/`），双击 exe（首次运行会在同目录创建 `edge_profile/` 保存登录态）。
+2. 在弹出的 Edge 窗口完成统一身份认证；后续运行复用登录态，无需重复登录。
 3. 进入评教页后自动注入并点击「开始」，进度见页面右上角面板和 exe 终端日志。
 4. 关闭浏览器窗口即退出。
 
 参数覆盖示例：
 
 ```bat
-qlu-xspj-helper.exe --ratio 0.7 --action save --channel msedge
+qlu-xspj-helper.exe --ratio 0.7 --action save --channel chrome
 ```
 
 ### 方式二：浏览器用户脚本
@@ -57,8 +57,8 @@ window.QLU_XSPJ_CONFIG = { excellentRatio: 0.5, actionType: 'submit', comment: '
 | `excellentRatio` | `0.5` | 优秀占比；`0.5` 为优秀/良好各半，`1` 全优秀，`0` 全良好 |
 | `actionType` | `submit` | `submit` 保存并提交；`save` 仅保存 |
 | `comment` | `""` | 自定义评语，空字符串不填 |
-| `profile` | `browser_profile` | 浏览器持久化数据目录 |
-| `channel` | `chrome` | `chrome` 或 `msedge`，失败自动回退 |
+| `profile` | `edge_profile` | Edge 持久化数据目录 |
+| `channel` | `msedge` | 默认 `msedge`（Edge），可设 `chrome`，失败自动回退 |
 | `autoStart` | `true` | 注入后是否自动点击「开始」 |
 | `loginWaitSeconds` | `600` | 等待 SSO 登录的超时秒数 |
 

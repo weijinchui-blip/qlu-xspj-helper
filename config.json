@@ -3,8 +3,8 @@
   "excellentRatio": 0.5,
   "actionType": "submit",
   "comment": "",
-  "profile": "browser_profile",
-  "channel": "chrome",
+  "profile": "edge_profile",
+  "channel": "msedge",
   "autoStart": true,
   "loginWaitSeconds": 600
 }
